@@ -37,7 +37,15 @@ export function HomeScreen() {
       <section className="relative overflow-hidden bg-navy-900 text-white">
         <div className="absolute -top-40 -right-40 size-[32rem] rounded-full bg-emerald-600/20 blur-3xl" aria-hidden />
         <div className="absolute -bottom-52 -left-32 size-[28rem] rounded-full bg-navy-600/40 blur-3xl" aria-hidden />
-        <Container className="relative grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.15fr_1fr] lg:items-center">
+        <Container className="relative grid gap-8 py-12 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-12">
+          <div className="relative mx-auto flex h-64 w-full items-end justify-center sm:h-96 lg:h-[30rem]">
+            <div className="absolute inset-x-6 top-10 bottom-0 rounded-full bg-gradient-to-b from-white/15 to-transparent blur-2xl" aria-hidden />
+            <ProductImage product="filter" alt={t("filter.alt")} priority className="relative" sizes="(min-width: 1024px) 340px, 220px" />
+            <p className="absolute top-2 left-0 rounded-full border border-white/15 bg-navy-900/70 px-3.5 py-1.5 text-xs font-bold tracking-wider text-white uppercase backdrop-blur sm:left-6">
+              VITA by Alarco
+            </p>
+          </div>
+
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-bold tracking-wider text-emerald-500 uppercase">
               <ShieldCheck className="size-4" />
@@ -59,37 +67,6 @@ export function HomeScreen() {
                 {t("browse")}
               </Link>
             </div>
-          </div>
-
-          <div className="relative">
-            <div className="relative mx-auto flex h-72 items-end justify-center sm:h-96">
-              <div className="absolute inset-x-6 bottom-0 top-10 rounded-full bg-gradient-to-b from-white/15 to-transparent blur-2xl" aria-hidden />
-              <ProductImage product="filter" alt={t("filter.alt")} priority className="relative" sizes="(min-width: 640px) 280px, 200px" />
-              <p className="absolute top-2 right-0 rounded-full border border-white/15 bg-navy-900/70 px-3.5 py-1.5 text-xs font-bold tracking-wider text-white uppercase backdrop-blur sm:right-6">
-                VITA by Alarco
-              </p>
-            </div>
-          <div className="relative rounded-[2rem] border border-white/10 bg-navy-900/60 p-6 backdrop-blur sm:p-8">
-            <p className="text-sm font-semibold text-white/70">{t("counter.over")}</p>
-            <p className="mt-1 text-5xl font-extrabold tracking-tight text-emerald-500 sm:text-6xl">
-              <ValueCounter />
-            </p>
-            <p className="mt-2 text-lg font-semibold">{t("counter.label")}</p>
-            <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-white/10 pt-6 text-center">
-              <div>
-                <dt className="text-xs text-white/60">{t("counter.offers")}</dt>
-                <dd className="text-2xl font-extrabold">{offers.length}</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-white/60">{t("counter.partners")}</dt>
-                <dd className="text-2xl font-extrabold">{partners.length}</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-white/60">{t("counter.categories")}</dt>
-                <dd className="text-2xl font-extrabold">{categories.length}</dd>
-              </div>
-            </dl>
-          </div>
           </div>
         </Container>
       </section>
@@ -137,8 +114,35 @@ export function HomeScreen() {
         </div>
       </Container>
 
+      {/* Value counter: one row on wide screens */}
+      <Container className="mt-8">
+        <div className="flex flex-col gap-5 rounded-[2rem] bg-navy-900 px-7 py-6 text-white shadow-card lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-10">
+          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-lg font-semibold">
+            <span className="text-white/70">{t("counter.over")}</span>
+            <span className="text-4xl font-extrabold tracking-tight text-emerald-500 sm:text-5xl">
+              <ValueCounter />
+            </span>
+            <span>{t("counter.label")}</span>
+          </p>
+          <dl className="grid shrink-0 grid-cols-3 gap-6 border-t border-white/10 pt-5 text-center lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+            <div>
+              <dd className="text-2xl font-extrabold">{offers.length}</dd>
+              <dt className="text-xs text-white/60">{t("counter.offers")}</dt>
+            </div>
+            <div>
+              <dd className="text-2xl font-extrabold">{partners.length}</dd>
+              <dt className="text-xs text-white/60">{t("counter.partners")}</dt>
+            </div>
+            <div>
+              <dd className="text-2xl font-extrabold">{categories.length}</dd>
+              <dt className="text-xs text-white/60">{t("counter.categories")}</dt>
+            </div>
+          </dl>
+        </div>
+      </Container>
+
       {/* Featured offers */}
-      <Container className="mt-16">
+      <Container className="mt-12">
         <div className="flex items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">
