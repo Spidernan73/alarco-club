@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Providers } from "@/components/providers";
+import { PwaRegister } from "@/components/pwa-register";
 import { RoleSwitcher } from "@/components/layout/role-switcher";
 import "../globals.css";
 
@@ -29,6 +30,8 @@ export async function generateMetadata({
     title: { default: t("title"), template: "%s · ALARCO CLUB" },
     description: t("description"),
     applicationName: "ALARCO CLUB",
+    manifest: "/manifest.webmanifest",
+    icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
     appleWebApp: { capable: true, title: "ALARCO CLUB", statusBarStyle: "default" },
   };
 }
@@ -58,6 +61,7 @@ export default async function LocaleLayout({
           <Providers>
             {children}
             <RoleSwitcher />
+            <PwaRegister />
           </Providers>
         </NextIntlClientProvider>
       </body>

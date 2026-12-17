@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Heart, LayoutDashboard, Store, UserRound, Wallet } from "lucide-react";
+import { Heart, LayoutDashboard, Store, UserRound, Wallet, LogOut } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
@@ -19,7 +19,7 @@ const nav = [
 export function SiteHeader() {
   const t = useTranslations("nav");
   const pathname = usePathname();
-  const { role } = useStore();
+  const { role, live, user, signOut } = useStore();
   const isMember = role === "starter" || role === "vip";
 
   return (
@@ -81,14 +81,31 @@ export function SiteHeader() {
             </Link>
           ) : (
             <>
-              <Link href="/login" className={buttonClass("ghost", "sm", "hidden sm:inline-flex")}>
-                {t("login")}
-              </Link>
+              {live && user ? (
+                <Link href="/account" className={buttonClass("ghost", "sm", "hidden sm:inline-flex")}>
+                  {t("account")}
+                </Link>
+              ) : (
+                <Link href="/login" className={buttonClass("ghost", "sm", "hidden sm:inline-flex")}>
+                  {t("login")}
+                </Link>
+              )}
               <Link href="/join" className={buttonClass("accent", "sm")}>
                 {t("join")}
               </Link>
             </>
           )}
+          {live && user ? (
+            <button
+              type="button"
+              onClick={() => void signOut()}
+              aria-label={t("signOut")}
+              title={t("signOut")}
+              className="rounded-full p-2.5 text-muted hover:bg-navy-50 hover:text-ink"
+            >
+              <LogOut className="size-5" />
+            </button>
+          ) : null}
         </div>
       </div>
     </header>

@@ -19,9 +19,11 @@ const roles: { role: Role; icon: typeof Eye; home: string }[] = [
 /** Demo-only control for trying every role. Removed when real auth lands in Step 3. */
 export function RoleSwitcher() {
   const t = useTranslations("roleSwitcher");
-  const { role, setRole, resetDemo } = useStore();
+  const { role, setRole, resetDemo, live } = useStore();
   const router = useRouter();
   const [open, setOpen] = useState(false);
+
+  if (live) return null; // real accounts decide the role
 
   return (
     <div className="fixed right-3 bottom-20 z-50 md:right-5 md:bottom-5">

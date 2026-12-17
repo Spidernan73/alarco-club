@@ -9,7 +9,7 @@ import {
 import { Link, useRouter } from "@/i18n/navigation";
 import { categories } from "@/lib/mock-data";
 import { savingsBadge } from "@/lib/offer-helpers";
-import { DEMO_SUPPLIER_ID, useStore } from "@/lib/store";
+import { useStore } from "@/lib/store";
 import type { CodeMode, DiscountKind, Offer, OfferStatus, OfferType, Supplier } from "@/lib/types";
 import { cn, formatDate, slugify, tr, uid } from "@/lib/utils";
 import { Brand } from "@/components/brand";
@@ -34,9 +34,10 @@ export const offerStatusTone: Record<OfferStatus, "emerald" | "neutral" | "amber
 };
 
 function useMySupplier() {
-  const { suppliers, offers } = useStore();
-  const supplier = suppliers.find((s) => s.id === DEMO_SUPPLIER_ID)!;
-  return { supplier, offers: offers.filter((o) => o.supplierId === DEMO_SUPPLIER_ID) };
+  const { suppliers, offers, mySupplierId } = useStore();
+  // RequireRole(["supplier"]) guarantees the supplier exists below the layout
+  const supplier = suppliers.find((s) => s.id === mySupplierId)!;
+  return { supplier, offers: offers.filter((o) => o.supplierId === mySupplierId) };
 }
 
 export function SupplierLayout({ children }: { children: React.ReactNode }) {
@@ -241,11 +242,11 @@ export function SupplierOffersScreen() {
   );
 }
 
-function blankOffer(type: OfferType): Offer {
+function blankOffer(type: OfferType, supplierId: string): Offer {
   return {
     id: uid("o"),
     slug: "",
-    supplierId: DEMO_SUPPLIER_ID,
+    supplierId,
     categoryId: "c-food",
     type,
     status: "draft",
@@ -276,9 +277,11 @@ export function OfferEditorScreen({ id, initialType }: { id?: string; initialTyp
   const locale = useLocale();
   const router = useRouter();
   const toast = useToast();
-  const { offers, saveOffer } = useStore();
-  const existing = id ? offers.find((o) => o.id === id && o.supplierId === DEMO_SUPPLIER_ID) : undefined;
-  const [offer, setOffer] = useState<Offer>(() => existing ?? blankOffer(initialType ?? "product"));
+  const { offers, saveOffer, mySupplierId } = useStore();
+  const existing = id ? offers.find((o) => o.id === id && o.supplierId === mySupplierId) : undefined;
+  const [offer, setOffer] = useState<Offer>(
+    () => existing ?? blankOffer(initialType ?? "product", mySupplierId ?? ""),
+  );
   const set = <K extends keyof Offer>(key: K, value: Offer[K]) => setOffer((o) => ({ ...o, [key]: value }));
 
   if (id && !existing) return <NotFoundState backHref="/supplier/offers" />;
@@ -332,7 +335,7 @@ export function OfferEditorScreen({ id, initialType }: { id?: string; initialTyp
               key={type}
               type="button"
               disabled={!!existing}
-              onClick={() => setOffer((o) => ({ ...blankOffer(type), id: o.id, title: o.title, summary: o.summary, description: o.description, terms: o.terms, destinationUrl: o.destinationUrl }))}
+              onClick={() => setOffer((o) => ({ ...blankOffer(type, o.supplierId), id: o.id, title: o.title, summary: o.summary, description: o.description, terms: o.terms, destinationUrl: o.destinationUrl }))}
               aria-pressed={offer.type === type}
               className={cn(
                 "rounded-2xl border p-4 text-left transition-colors disabled:opacity-60",
@@ -484,8 +487,8 @@ export function OfferCodesScreen({ id }: { id: string }) {
   const t = useTranslations("supplier");
   const locale = useLocale();
   const toast = useToast();
-  const { offers, claims, importCodes, markRedeemed } = useStore();
-  const offer = offers.find((o) => o.id === id && o.supplierId === DEMO_SUPPLIER_ID);
+  const { offers, claims, importCodes, markRedeemed, mySupplierId } = useStore();
+  const offer = offers.find((o) => o.id === id && o.supplierId === mySupplierId);
   const [text, setText] = useState("");
   const [result, setResult] = useState<{ inserted: number; duplicates: number } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -502,11 +505,15 @@ export function OfferCodesScreen({ id }: { id: string }) {
     e.target.value = "";
   };
 
-  const onImport = () => {
-    const res = importCodes(offer.id, parse(text));
-    setResult(res);
-    setText("");
-    toast(t("codes.imported", { count: res.inserted }));
+  const onImport = async () => {
+    try {
+      const res = await importCodes(offer.id, parse(text));
+      setResult(res);
+      setText("");
+      toast(t("codes.imported", { count: res.inserted }));
+    } catch {
+      toast(t("codes.importFailed"));
+    }
   };
 
   return (
@@ -526,7 +533,7 @@ export function OfferCodesScreen({ id }: { id: string }) {
         <p className="text-sm text-muted">{t("codes.importLead")}</p>
         <Textarea value={text} onChange={(e) => setText(e.target.value)} rows={6} placeholder={"CODE-0001\nCODE-0002\nCODE-0003"} className="font-mono" />
         <div className="flex flex-wrap items-center gap-3">
-          <Button variant="accent" onClick={onImport} disabled={parse(text).length === 0}>
+          <Button variant="accent" onClick={() => void onImport()} disabled={parse(text).length === 0}>
             {t("codes.importCta", { count: parse(text).length })}
           </Button>
           <input ref={fileRef} type="file" accept=".csv,.txt,text/csv,text/plain" onChange={onFile} className="hidden" />
@@ -672,7 +679,7 @@ export function SupplierRegisterScreen() {
   const t = useTranslations("supplier");
   const locale = useLocale();
   const router = useRouter();
-  const { registerSupplier } = useStore();
+  const { registerSupplier, live, user } = useStore();
   const [name, setName] = useState("");
   const [eshopUrl, setEshopUrl] = useState("");
   const [email, setEmail] = useState("");
@@ -707,7 +714,15 @@ export function SupplierRegisterScreen() {
       <Card className="mt-8 p-7">
         <h1 className="text-2xl font-extrabold text-navy-900">{t("register.title")}</h1>
         <p className="mt-1 text-sm text-muted">{t("register.lead")}</p>
-        <form onSubmit={onSubmit} className="mt-6 space-y-5">
+        {live && !user ? (
+          <div className="mt-6 rounded-2xl bg-navy-50 p-4 text-sm text-muted">
+            <p>{t("register.loginRequired")}</p>
+            <Link href="/login" className={buttonClass("primary", "md", "mt-3")}>
+              {t("register.login")}
+            </Link>
+          </div>
+        ) : null}
+        <form onSubmit={onSubmit} className={live && !user ? "hidden" : "mt-6 space-y-5"}>
           <Field label={t("profile.name")}>
             <Input required value={name} onChange={(e) => setName(e.target.value)} autoComplete="organization" />
           </Field>
@@ -738,7 +753,7 @@ export function SupplierRegisterScreen() {
 
 export function SupplierPendingScreen() {
   const t = useTranslations("supplier");
-  const { suppliers, pendingSupplierId } = useStore();
+  const { suppliers, pendingSupplierId, live } = useStore();
   const supplier = suppliers.find((s) => s.id === pendingSupplierId);
   return (
     <div className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center px-4 py-16 text-center">
@@ -752,7 +767,7 @@ export function SupplierPendingScreen() {
           {t(`pending.status.${supplier.status}`)}
         </Badge>
       ) : null}
-      <p className="mt-6 rounded-2xl bg-navy-50 p-4 text-sm text-muted">{t("pending.demo")}</p>
+      {live ? null : <p className="mt-6 rounded-2xl bg-navy-50 p-4 text-sm text-muted">{t("pending.demo")}</p>}
       <Link href="/" className={buttonClass("outline", "md", "mt-6")}>
         {t("pending.home")}
       </Link>

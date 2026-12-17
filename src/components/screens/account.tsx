@@ -26,7 +26,7 @@ export function AccountLayout({ children }: { children: React.ReactNode }) {
   const t = useTranslations("account");
   const { claims, favorites } = useStore();
   return (
-    <RequireRole roles={["starter", "vip"]}>
+    <RequireRole roles={["starter", "vip"]} allowSignedIn>
       <SectionLayout
         nav={
           <SectionNav

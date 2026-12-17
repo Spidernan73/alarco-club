@@ -16,7 +16,8 @@
     "join": "Join the club",
     "supplierPortal": "Partner portal",
     "admin": "Admin",
-    "profile": "Profile"
+    "profile": "Profile",
+    "signOut": "Sign out"
   },
   "footer": {
     "about": "A private club with exclusive offers from selected Greek businesses. Your water filter is your way in.",
@@ -222,7 +223,14 @@
     "forbidden": {
       "title": "You don't have access here",
       "text": "This area is for a different role. In the demo you can switch role with one tap.",
-      "switchTo": "Continue as {role}"
+      "switchTo": "Continue as {role}",
+      "liveText": "This area is not available for your account.",
+      "goHome": "Go to my account"
+    },
+    "signIn": {
+      "title": "Sign in required",
+      "text": "Sign in with your mobile or email to continue.",
+      "button": "Sign in"
     }
   },
   "go": {
@@ -297,7 +305,10 @@
         "email": "Code by email"
       },
       "terms": "I accept the terms of use and the privacy policy of ALARCO CLUB.",
-      "submit": "Send request"
+      "submit": "Send request",
+      "otpNote": "When you submit, we will send you a confirmation code to create your account.",
+      "otpError": "We could not send a confirmation code. Check your mobile or email.",
+      "submitError": "Your application was not saved. Please try again."
     },
     "summary": {
       "title": "Your pass",
@@ -452,7 +463,12 @@
         "email": "We sent a six-digit code to your email."
       },
       "code": "Six-digit code",
-      "submit": "Sign in"
+      "submit": "Sign in",
+      "emailLink": "You can also tap the link inside the email."
+    },
+    "errors": {
+      "send": "We could not send a code. Check your details and try again shortly.",
+      "code": "The code is wrong or has expired."
     }
   },
   "applicationStatus": {
@@ -669,7 +685,8 @@
       "assignedOn": "Given {date}",
       "redeemed": "Redeemed",
       "markRedeemed": "Mark as redeemed",
-      "noAssigned": "No code has been given to a member in the demo yet."
+      "noAssigned": "No code has been given to a member in the demo yet.",
+      "importFailed": "The import failed. Please try again."
     },
     "analytics": {
       "title": "Analytics",
@@ -691,7 +708,9 @@
     "register": {
       "title": "Partner registration",
       "lead": "Fill in your business details. Our team approves requests within 2 working days.",
-      "submit": "Submit request"
+      "submit": "Submit request",
+      "loginRequired": "You need an account to apply as a partner. Sign in with your mobile or email first.",
+      "login": "Sign in"
     },
     "pending": {
       "title": "Your request is under review",

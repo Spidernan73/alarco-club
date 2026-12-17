@@ -31,27 +31,39 @@ export function ClaimPanel({ offer }: { offer: Offer }) {
   const [justClaimed, setJustClaimed] = useState<Claim | null>(null);
   const [gateOpen, setGateOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
   const isMember = role === "starter" || role === "vip";
   const unlocked = canAccess(offer);
   const mine = claims.filter((c) => c.offerId === offer.id);
   const current = justClaimed ?? mine.find((c) => c.status === "active") ?? null;
   const limitReached = mine.length >= offer.perMemberLimit;
-  const outOfCodes = offer.codeMode === "unique_pool" && offer.pool.length === 0;
+  const outOfCodes = offer.outOfCodes ?? (offer.codeMode === "unique_pool" && offer.pool.length === 0);
 
   const goHref = (claim: Claim) =>
     getPathname({ href: `/go/${claim.id}`, locale });
 
-  const activate = () => {
-    const result = claimOffer(offer.id);
+  const activate = async () => {
+    if (busy) return;
+    // Open the tab in the same tap so mobile browsers do not block it, then
+    // point it at the redirect once the claim exists.
+    const tab = window.open("", "_blank");
+    setBusy(true);
+    const result = await claimOffer(offer.id).catch(
+      () => ({ ok: false, reason: "unavailable" }) as const,
+    );
+    setBusy(false);
     if (!result.ok) {
+      tab?.close();
       setError(t(`errors.${result.reason}`));
       return;
     }
     setError(null);
     setJustClaimed(result.claim);
-    // Open the redirect in the same tap so mobile browsers do not block it
-    window.open(goHref(result.claim), "_blank", "noopener");
+    if (tab) {
+      tab.opener = null;
+      tab.location.href = goHref(result.claim);
+    }
     if (result.claim.code) {
       void copyText(result.claim.code).then((ok) => ok && toast(t("copied")));
     }
@@ -189,8 +201,8 @@ export function ClaimPanel({ offer }: { offer: Offer }) {
         variant="accent"
         size="lg"
         className="mt-5 w-full"
-        onClick={activate}
-        disabled={limitReached || outOfCodes}
+        onClick={() => void activate()}
+        disabled={limitReached || outOfCodes || busy}
       >
         <LockOpen className="size-5" />
         {t("activate")}

@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CalendarDays, Check, ChevronLeft, CircleCheckBig, MessageSquareText, Phone, ShieldCheck } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
+import { sendOtp, stashApplication } from "@/lib/auth-flow";
 import { useStore } from "@/lib/store";
 import type { TimeSlot } from "@/lib/types";
 import { cn, formatMoney, tr } from "@/lib/utils";
@@ -46,7 +47,9 @@ export function JoinFormScreen({ slug, kind = "new" }: { slug: string; kind?: "n
   const t = useTranslations("join");
   const locale = useLocale();
   const router = useRouter();
-  const { packages, submitApplication } = useStore();
+  const { packages, submitApplication, live, user } = useStore();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const pkg = packages.find((p) => p.slug === slug && p.isActive);
 
   const [fullName, setFullName] = useState("");
@@ -63,9 +66,10 @@ export function JoinFormScreen({ slug, kind = "new" }: { slug: string; kind?: "n
 
   const total = pkg.productPriceCents + pkg.installationFeeCents;
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    const application = submitApplication({
+    if (busy) return;
+    const input = {
       packageId: pkg.id,
       kind,
       fullName,
@@ -77,8 +81,29 @@ export function JoinFormScreen({ slug, kind = "new" }: { slug: string; kind?: "n
       preferredSlot: slot,
       priceCents: pkg.productPriceCents,
       installationFeeCents: pkg.installationFeeCents,
-    });
-    router.push(`/join/success?id=${application.id}`);
+    };
+    setBusy(true);
+    setError(null);
+    try {
+      if (live && !user) {
+        // An account is required: confirm the phone or email first, then the
+        // application is filed automatically after the code is verified.
+        const problem = await sendOtp(channel, channel === "sms" ? phone : email);
+        if (problem) {
+          setError(t("form.otpError"));
+          return;
+        }
+        stashApplication(input);
+        router.push(`/verify?via=${channel}`);
+        return;
+      }
+      const application = await submitApplication(input);
+      router.push(`/join/success?id=${application.id}`);
+    } catch {
+      setError(t("form.submitError"));
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -174,7 +199,9 @@ export function JoinFormScreen({ slug, kind = "new" }: { slug: string; kind?: "n
             </label>
           </Card>
 
-          <Button type="submit" variant="accent" size="lg" className="w-full">
+          {error ? <p className="rounded-2xl bg-red-50 p-3.5 text-sm font-semibold text-red-700">{error}</p> : null}
+          {live && !user ? <p className="text-sm text-muted">{t("form.otpNote")}</p> : null}
+          <Button type="submit" variant="accent" size="lg" className="w-full" disabled={busy}>
             {t("form.submit")}
           </Button>
         </form>

@@ -28,19 +28,39 @@ export function NotFoundState({ backHref = "/" }: { backHref?: string }) {
  */
 export function RequireRole({
   roles,
+  allowSignedIn,
   children,
 }: {
   roles: Role[];
+  /** Live mode: any signed-in person may enter (e.g. an applicant without a filter yet). */
+  allowSignedIn?: boolean;
   children: ReactNode;
 }) {
   const t = useTranslations("states");
   const tr = useTranslations("roleSwitcher");
-  const { role, setRole, hydrated } = useStore();
+  const { role, setRole, hydrated, live, user } = useStore();
 
   if (!hydrated) {
     return <div className="mx-auto max-w-6xl px-4 py-24 text-center text-muted">…</div>;
   }
   if (roles.includes(role)) return <>{children}</>;
+
+  if (live) {
+    if (user && allowSignedIn && role === "guest") return <>{children}</>;
+    const home = role === "admin" ? "/admin" : role === "supplier" ? "/supplier" : user ? "/account" : "/login";
+    return (
+      <div className="mx-auto max-w-md px-4 py-24 text-center">
+        <ShieldAlert className="mx-auto size-12 text-muted" />
+        <h1 className="mt-4 text-2xl font-extrabold text-navy-900">
+          {user ? t("forbidden.title") : t("signIn.title")}
+        </h1>
+        <p className="mt-2 text-muted">{user ? t("forbidden.liveText") : t("signIn.text")}</p>
+        <Link href={home} className={buttonClass("primary", "md", "mt-6")}>
+          {user ? t("forbidden.goHome") : t("signIn.button")}
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-md px-4 py-24 text-center">

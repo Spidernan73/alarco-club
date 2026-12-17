@@ -81,7 +81,8 @@ export interface Offer {
   destinationUrl: string;
   codeMode: CodeMode;
   sharedCode?: string;
-  pool: string[]; // unassigned unique codes
+  pool: string[]; // unassigned unique codes (only suppliers and admins receive them)
+  outOfCodes?: boolean; // live mode: the database reports an empty pool
   autoApply: boolean;
   endsAt?: string;
   perMemberLimit: number;

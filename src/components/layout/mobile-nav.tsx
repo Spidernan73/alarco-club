@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils";
 export function MobileNav() {
   const t = useTranslations("nav");
   const pathname = usePathname();
-  const { role } = useStore();
-  const isMember = role === "starter" || role === "vip";
+  const { role, live, user } = useStore();
+  const isMember = role === "starter" || role === "vip" || (live && Boolean(user) && role === "guest");
 
   const items = [
     { href: "/", icon: Home, label: t("home"), exact: true },

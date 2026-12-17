@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Mail, Smartphone } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
+import { sendOtp, takeStashedApplication, verifyOtp } from "@/lib/auth-flow";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { Brand } from "@/components/brand";
@@ -16,9 +17,22 @@ export function LoginScreen() {
   const router = useRouter();
   const [channel, setChannel] = useState<"sms" | "email">("sms");
   const [value, setValue] = useState("");
+  const { live } = useStore();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (live) {
+      setBusy(true);
+      setError(null);
+      const problem = await sendOtp(channel, value);
+      setBusy(false);
+      if (problem) {
+        setError(t("errors.send"));
+        return;
+      }
+    }
     router.push(`/verify?via=${channel}`);
   };
 
@@ -62,7 +76,8 @@ export function LoginScreen() {
               <Input required type="email" value={value} onChange={(e) => setValue(e.target.value)} placeholder="name@example.com" autoComplete="email" />
             </Field>
           )}
-          <Button type="submit" size="lg" className="w-full">
+          {error ? <p className="rounded-2xl bg-red-50 p-3 text-sm font-semibold text-red-700">{error}</p> : null}
+          <Button type="submit" size="lg" className="w-full" disabled={busy}>
             {t("login.submit")}
           </Button>
         </form>
@@ -73,7 +88,7 @@ export function LoginScreen() {
           </Link>
         </p>
       </Card>
-      <p className="mt-4 text-center text-xs text-muted">{t("demo")}</p>
+      {live ? null : <p className="mt-4 text-center text-xs text-muted">{t("demo")}</p>}
     </div>
   );
 }
@@ -81,11 +96,40 @@ export function LoginScreen() {
 export function VerifyScreen({ via }: { via: "sms" | "email" }) {
   const t = useTranslations("auth");
   const router = useRouter();
-  const { setRole } = useStore();
+  const { setRole, live, user, submitApplication } = useStore();
   const [code, setCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [verified, setVerified] = useState(false);
 
-  const onSubmit = (e: FormEvent) => {
+  // Live: once the session is in place, file an application that was filled
+  // in before signing in, then continue.
+  useEffect(() => {
+    if (!live || !verified || !user) return;
+    const pending = takeStashedApplication();
+    if (!pending) {
+      router.replace("/account");
+      return;
+    }
+    submitApplication(pending)
+      .then((application) => router.replace(`/join/success?id=${application.id}`))
+      .catch(() => router.replace("/account/membership"));
+  }, [live, verified, user, router, submitApplication]);
+
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (live) {
+      setBusy(true);
+      setError(null);
+      const problem = await verifyOtp(code);
+      if (problem) {
+        setBusy(false);
+        setError(t("errors.code"));
+        return;
+      }
+      setVerified(true);
+      return;
+    }
     // Demo: any 6 digits sign you in as a Starter member
     setRole("starter");
     router.push("/account");
@@ -98,7 +142,10 @@ export function VerifyScreen({ via }: { via: "sms" | "email" }) {
       </Link>
       <Card className="mt-8 p-7">
         <h1 className="text-2xl font-extrabold text-navy-900">{t("verify.title")}</h1>
-        <p className="mt-1 text-sm text-muted">{t(`verify.lead.${via}`)}</p>
+        <p className="mt-1 text-sm text-muted">
+          {t(`verify.lead.${via}`)}
+          {live && via === "email" ? ` ${t("verify.emailLink")}` : ""}
+        </p>
         <form onSubmit={onSubmit} className="mt-6 space-y-5">
           <Input
             required
@@ -111,12 +158,13 @@ export function VerifyScreen({ via }: { via: "sms" | "email" }) {
             aria-label={t("verify.code")}
             className="h-14 text-center font-mono text-2xl tracking-[0.5em]"
           />
-          <Button type="submit" size="lg" className="w-full">
+          {error ? <p className="rounded-2xl bg-red-50 p-3 text-sm font-semibold text-red-700">{error}</p> : null}
+          <Button type="submit" size="lg" className="w-full" disabled={busy}>
             {t("verify.submit")}
           </Button>
         </form>
       </Card>
-      <p className="mt-4 text-center text-xs text-muted">{t("demo")}</p>
+      {live ? null : <p className="mt-4 text-center text-xs text-muted">{t("demo")}</p>}
     </div>
   );
 }

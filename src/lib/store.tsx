@@ -6,10 +6,15 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
+import type { User } from "@supabase/supabase-js";
+import * as remote from "./live";
+import type { LiveUser } from "./live";
 import * as seed from "./mock-data";
+import { isLive, supabase } from "./supabase";
 import type {
   AccessTier,
   ApplicationStatus,
@@ -25,8 +30,9 @@ import type {
 } from "./types";
 import { uid } from "./utils";
 
-// The MVP keeps everything in the browser. In Step 3 each action below maps
-// to a Supabase query or RPC (claim_offer, mark_installed, import_codes...).
+// Two modes share this store. Demo mode (no Supabase variables) keeps
+// everything in the browser. Live mode loads from Supabase and sends each
+// action to a query or RPC (claim_offer, set_application_status, import_codes...).
 
 const STORAGE_KEY = "alarco-club-mvp-v1";
 export const DEMO_SUPPLIER_ID = "s-aroma";
@@ -59,6 +65,14 @@ export type ClaimResult =
 
 interface Store extends State {
   hydrated: boolean;
+  /** True when the app talks to Supabase instead of the in-browser demo data. */
+  live: boolean;
+  /** The signed-in person in live mode. Always null in the demo. */
+  user: LiveUser | null;
+  /** The supplier the current person manages. */
+  mySupplierId: string | null;
+  signOut: () => Promise<void>;
+  reload: () => Promise<void>;
   tier: AccessTier | null;
   membership: Membership | null;
   canAccess: (offer: Offer) => boolean;
@@ -67,17 +81,20 @@ interface Store extends State {
   toggleFavorite: (offerId: string) => void;
   trackView: (offerId: string) => void;
   trackClick: (offerId: string) => void;
-  claimOffer: (offerId: string) => ClaimResult;
+  claimOffer: (offerId: string) => Promise<ClaimResult>;
   markRedeemed: (claimId: string) => void;
   submitApplication: (
     input: Omit<FilterApplication, "id" | "status" | "createdAt" | "isDemoUser">,
-  ) => FilterApplication;
+  ) => Promise<FilterApplication>;
   setApplicationStatus: (id: string, status: ApplicationStatus) => void;
   savePackage: (pkg: FilterPackage) => void;
   saveOffer: (offer: Offer) => void;
   setOfferStatus: (id: string, status: OfferStatus, reason?: string) => void;
   toggleOfferFeatured: (id: string) => void;
-  importCodes: (offerId: string, codes: string[]) => { inserted: number; duplicates: number };
+  importCodes: (
+    offerId: string,
+    codes: string[],
+  ) => Promise<{ inserted: number; duplicates: number }>;
   setSupplierStatus: (id: string, status: SupplierStatus) => void;
   toggleSupplierFeatured: (id: string) => void;
   saveSupplier: (supplier: Supplier) => void;
@@ -108,7 +125,53 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<State>(initialState);
   const [hydrated, setHydrated] = useState(false);
 
+  // Live mode state that does not exist in the demo
+  const [liveUser, setLiveUser] = useState<LiveUser | null>(null);
+  const [liveMembership, setLiveMembership] = useState<Membership | null>(null);
+  const [liveSupplierId, setLiveSupplierId] = useState<string | null>(null);
+  const authUser = useRef<User | null>(null);
+
+  const reload = useCallback(async () => {
+    if (!isLive) return;
+    try {
+      const snap = await remote.loadSnapshot(authUser.current);
+      setLiveUser(snap.user);
+      setLiveMembership(snap.membership);
+      setLiveSupplierId(snap.mySupplierId);
+      setState((s) => ({
+        ...s,
+        role: snap.role,
+        offers: snap.offers,
+        suppliers: snap.suppliers,
+        packages: snap.packages,
+        applications: snap.applications,
+        claims: snap.claims,
+        favorites: snap.favorites,
+        pendingSupplierId: snap.mySupplierId,
+      }));
+    } catch (error) {
+      console.error("Could not load data from Supabase", error);
+    } finally {
+      setHydrated(true);
+    }
+  }, []);
+
   useEffect(() => {
+    if (!isLive) return;
+    let lastUserId: string | null | undefined;
+    const { data } = supabase().auth.onAuthStateChange((_event, session) => {
+      const id = session?.user?.id ?? null;
+      authUser.current = session?.user ?? null;
+      if (id === lastUserId) return; // token refreshes do not change what we show
+      lastUserId = id;
+      // Defer: Supabase calls must not run inside the auth callback itself
+      setTimeout(() => void reload(), 0);
+    });
+    return () => data.subscription.unsubscribe();
+  }, [reload]);
+
+  useEffect(() => {
+    if (isLive) return;
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -121,6 +184,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   // Keep tabs in sync: the outbound redirect page opens in a new tab
   useEffect(() => {
+    if (isLive) return;
     const onStorage = (e: StorageEvent) => {
       if (e.key !== STORAGE_KEY || !e.newValue) return;
       try {
@@ -134,7 +198,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!hydrated) return;
+    if (!hydrated || isLive) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
@@ -149,10 +213,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         ? "starter"
         : null;
 
-  const membership = useMemo(
+  const demoMember = useMemo(
     () => demoMembership(state.role, state.packages),
     [state.role, state.packages],
   );
+  const membership = isLive ? liveMembership : demoMember;
 
   const canAccess = useCallback(
     (offer: Offer) => tier === "vip" || (tier === "starter" && offer.minTier === "starter"),
@@ -162,9 +227,54 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const patchOffer = (id: string, fn: (o: Offer) => Offer) =>
     setState((s) => ({ ...s, offers: s.offers.map((o) => (o.id === id ? fn(o) : o)) }));
 
-  const store: Store = {
+  const claimLocally = (offerId: string): ClaimResult => {
+    const offer = state.offers.find((o) => o.id === offerId);
+    if (!offer || offer.status !== "approved") return { ok: false, reason: "unavailable" };
+    if (state.role !== "starter" && state.role !== "vip") return { ok: false, reason: "locked" };
+    if (!canAccess(offer)) return { ok: false, reason: "locked" };
+
+    const mine = state.claims.filter((c) => c.offerId === offerId);
+    if (mine.length >= offer.perMemberLimit) return { ok: false, reason: "limit" };
+
+    let code: string | undefined;
+    let remaining = offer.pool;
+    if (offer.codeMode === "unique_pool") {
+      if (offer.pool.length === 0) return { ok: false, reason: "out_of_codes" };
+      [code, ...remaining] = offer.pool;
+    } else if (offer.codeMode === "shared") {
+      code = offer.sharedCode;
+    }
+
+    const claim: Claim = {
+      id: uid("cl"),
+      offerId,
+      code,
+      status: "active",
+      estSavingsCents: offer.estSavingsCents,
+      claimedAt: new Date().toISOString(),
+      expiresAt: offer.endsAt,
+    };
+
+    setState((s) => ({
+      ...s,
+      claims: [claim, ...s.claims],
+      offers: s.offers.map((o) =>
+        o.id === offerId
+          ? { ...o, pool: remaining, stats: { ...o.stats, claims: o.stats.claims + 1 } }
+          : o,
+      ),
+    }));
+    return { ok: true, claim };
+  };
+
+  const demo: Store = {
     ...state,
     hydrated,
+    live: false,
+    user: null,
+    mySupplierId: DEMO_SUPPLIER_ID,
+    signOut: async () => setState((s) => ({ ...s, role: "guest" })),
+    reload: async () => {},
     tier,
     membership,
     canAccess,
@@ -187,45 +297,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     trackClick: (offerId) =>
       patchOffer(offerId, (o) => ({ ...o, stats: { ...o.stats, clicks: o.stats.clicks + 1 } })),
 
-    claimOffer: (offerId) => {
-      const offer = state.offers.find((o) => o.id === offerId);
-      if (!offer || offer.status !== "approved") return { ok: false, reason: "unavailable" };
-      if (state.role !== "starter" && state.role !== "vip") return { ok: false, reason: "locked" };
-      if (!canAccess(offer)) return { ok: false, reason: "locked" };
-
-      const mine = state.claims.filter((c) => c.offerId === offerId);
-      if (mine.length >= offer.perMemberLimit) return { ok: false, reason: "limit" };
-
-      let code: string | undefined;
-      let remaining = offer.pool;
-      if (offer.codeMode === "unique_pool") {
-        if (offer.pool.length === 0) return { ok: false, reason: "out_of_codes" };
-        [code, ...remaining] = offer.pool;
-      } else if (offer.codeMode === "shared") {
-        code = offer.sharedCode;
-      }
-
-      const claim: Claim = {
-        id: uid("cl"),
-        offerId,
-        code,
-        status: "active",
-        estSavingsCents: offer.estSavingsCents,
-        claimedAt: new Date().toISOString(),
-        expiresAt: offer.endsAt,
-      };
-
-      setState((s) => ({
-        ...s,
-        claims: [claim, ...s.claims],
-        offers: s.offers.map((o) =>
-          o.id === offerId
-            ? { ...o, pool: remaining, stats: { ...o.stats, claims: o.stats.claims + 1 } }
-            : o,
-        ),
-      }));
-      return { ok: true, claim };
-    },
+    claimOffer: async (offerId) => claimLocally(offerId),
 
     markRedeemed: (claimId) =>
       setState((s) => ({
@@ -237,7 +309,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         ),
       })),
 
-    submitApplication: (input) => {
+    submitApplication: async (input) => {
       const application: FilterApplication = {
         ...input,
         id: uid("a"),
@@ -294,7 +366,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
     toggleOfferFeatured: (id) => patchOffer(id, (o) => ({ ...o, isFeatured: !o.isFeatured })),
 
-    importCodes: (offerId, codes) => {
+    importCodes: async (offerId, codes) => {
       const offer = state.offers.find((o) => o.id === offerId);
       if (!offer) return { inserted: 0, duplicates: 0 };
       const existing = new Set(offer.pool);
@@ -339,7 +411,95 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       })),
   };
 
-  return <StoreContext.Provider value={store}>{children}</StoreContext.Provider>;
+  // Live mode: show the change at once, send it to Supabase, then resync.
+  const run = (work: Promise<unknown>) => {
+    void work.catch((error) => console.error("Supabase action failed", error)).finally(reload);
+  };
+  const isAdmin = state.role === "admin";
+
+  const live: Store = {
+    ...demo,
+    live: true,
+    user: liveUser,
+    mySupplierId: liveSupplierId,
+    reload,
+    signOut: async () => {
+      await supabase().auth.signOut();
+    },
+    setRole: () => {},
+    resetDemo: () => {},
+
+    toggleFavorite: (offerId) => {
+      if (!liveUser) return;
+      const on = !state.favorites.includes(offerId);
+      demo.toggleFavorite(offerId);
+      run(remote.toggleFavorite(liveUser.id, offerId, on));
+    },
+    trackView: (offerId) => void remote.trackView(offerId).catch(() => {}),
+    trackClick: () => {}, // recorded by claim_redirect() on the server
+
+    claimOffer: async (offerId) => {
+      const result = await remote.claimOffer(offerId);
+      if (typeof result === "string") return { ok: false, reason: result };
+      setState((s) => ({ ...s, claims: [result, ...s.claims] }));
+      return { ok: true, claim: result };
+    },
+    markRedeemed: (claimId) => {
+      demo.markRedeemed(claimId);
+      run(remote.markRedeemed(claimId));
+    },
+    submitApplication: async (input) => {
+      const application = await remote.submitApplication(input, document.documentElement.lang || "el");
+      setState((s) => ({ ...s, applications: [application, ...s.applications] }));
+      return application;
+    },
+    setApplicationStatus: (id, status) => {
+      demo.setApplicationStatus(id, status);
+      run(remote.setApplicationStatus(id, status));
+    },
+    savePackage: (pkg) => {
+      demo.savePackage(pkg);
+      run(remote.savePackage(pkg));
+    },
+    saveOffer: (offer) => {
+      demo.saveOffer(offer);
+      run(remote.saveOffer(offer, isAdmin));
+    },
+    setOfferStatus: (id, status, reason) => {
+      demo.setOfferStatus(id, status, reason);
+      run(remote.setOfferStatus(id, status, reason, isAdmin));
+    },
+    toggleOfferFeatured: (id) => {
+      const offer = state.offers.find((o) => o.id === id);
+      if (!offer) return;
+      demo.toggleOfferFeatured(id);
+      run(remote.setOfferFeatured(id, !offer.isFeatured));
+    },
+    importCodes: async (offerId, codes) => {
+      const result = await remote.importCodes(offerId, codes);
+      await reload();
+      return result;
+    },
+    setSupplierStatus: (id, status) => {
+      demo.setSupplierStatus(id, status);
+      run(remote.setSupplierStatus(id, status));
+    },
+    toggleSupplierFeatured: (id) => {
+      const supplier = state.suppliers.find((x) => x.id === id);
+      if (!supplier) return;
+      demo.toggleSupplierFeatured(id);
+      run(remote.setSupplierFeatured(id, !supplier.isFeatured));
+    },
+    saveSupplier: (supplier) => {
+      demo.saveSupplier(supplier);
+      run(remote.saveSupplier(supplier));
+    },
+    registerSupplier: (supplier) => run(remote.registerSupplier(supplier)),
+  };
+
+  return (
+    <StoreContext.Provider value={isLive ? live : demo}>{children}</StoreContext.Provider>
+  );
 }
 
 export function useStore(): Store {

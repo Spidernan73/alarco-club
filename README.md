@@ -55,3 +55,33 @@ Suggested walkthrough:
 Supabase Auth (SMS + email OTP), database with RLS, `claim_offer()` /
 `mark_installed()` RPCs, Storage uploads, the real `/go/:claimId` redirect
 handler, and the PWA manifest + service worker.
+
+## Step 3: Supabase and PWA
+
+The app runs in two modes, decided by two environment variables:
+
+| Mode | When | What happens |
+| --- | --- | --- |
+| Demo | `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` are empty | Mock data in the browser, role switcher |
+| Live | both are set (see `.env.example`) | Real accounts (SMS or email code), data in Supabase, no role switcher |
+
+Database:
+
+- `supabase/migrations/0001_schema.sql`: 18 tables, row level security, views and RPCs
+  (`claim_offer`, `claim_redirect`, `submit_application`, `set_application_status`,
+  `import_codes`, `mark_redeemed`, `register_supplier`, moderation functions).
+- `supabase/seed.sql`: the demo catalog (fictional partners). Regenerate with
+  `node --experimental-strip-types scripts/gen-seed.mjs`.
+- Make someone an admin: `update public.profiles set role = 'admin' where email = '...';`
+- Codes never reach a member's browser except through `claim_offer()`; visitors read
+  offers only through the `offers_catalog` view, which hides locked member prices.
+
+Sign in: Supabase Auth one-time codes. Email works out of the box (add `{{ .Token }}` to the
+"Magic Link" email template to show the 6-digit code). SMS needs a provider such as Twilio
+under Authentication > Providers > Phone. Set the Site URL to the deployed address.
+
+PWA: `src/app/manifest.ts`, icons in `public/icons`, service worker `public/sw.js`
+(registered in production only) and an offline page.
+
+Not wired to Supabase yet: categories are still a fixed list in the code (matched to the
+database by slug), offer photos (Storage), and the cartridge reminder notification UI.
