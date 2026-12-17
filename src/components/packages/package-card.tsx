@@ -7,6 +7,7 @@ import type { FilterPackage } from "@/lib/types";
 import { cn, formatMoney, tr } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { buttonClass } from "@/components/ui/button";
+import { ProductImage } from "./product-art";
 
 export function PackageCard({
   pkg,
@@ -18,6 +19,7 @@ export function PackageCard({
   cta?: string;
 }) {
   const t = useTranslations("packages");
+  const products = pkg.products?.length ? pkg.products : (["filter"] as const);
   const locale = useLocale();
   const dark = pkg.isHighlighted;
 
@@ -33,6 +35,36 @@ export function PackageCard({
           {t("popular")}
         </Badge>
       ) : null}
+
+      <div
+        className={cn(
+          "relative mb-6 flex h-52 items-end justify-center gap-6 overflow-hidden rounded-3xl px-6 pb-3",
+          dark ? "bg-white/[0.07]" : "bg-gradient-to-b from-navy-50 to-paper",
+        )}
+      >
+        {products.map((product) => (
+          <ProductImage
+            key={product}
+            product={product}
+            alt={t(`products.${product}`)}
+            className={product === "camera" ? "h-28 shrink-0" : "h-44 shrink-0"}
+            sizes="200px"
+          />
+        ))}
+      </div>
+      <ul className="-mt-2 mb-4 flex flex-wrap gap-1.5">
+        {products.map((product) => (
+          <li
+            key={product}
+            className={cn(
+              "rounded-full px-2.5 py-1 text-xs font-semibold",
+              dark ? "bg-white/10 text-white/90" : "bg-navy-50 text-navy-800",
+            )}
+          >
+            {t(`products.${product}`)}
+          </li>
+        ))}
+      </ul>
 
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-xl font-extrabold">{tr(pkg.name, locale)}</h3>

@@ -34,7 +34,7 @@ import { uid } from "./utils";
 // everything in the browser. Live mode loads from Supabase and sends each
 // action to a query or RPC (claim_offer, set_application_status, import_codes...).
 
-const STORAGE_KEY = "alarco-club-mvp-v1";
+const STORAGE_KEY = "alarco-club-mvp-v2";
 export const DEMO_SUPPLIER_ID = "s-aroma";
 
 interface State {

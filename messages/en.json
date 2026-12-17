@@ -83,7 +83,11 @@
     "free": "€0",
     "installation": "installation",
     "accessDays": "{days} days of access",
-    "choose": "Choose this pass"
+    "choose": "Choose this pass",
+    "products": {
+      "filter": "VITA by Alarco water filter",
+      "camera": "Alarco IP camera 1080p"
+    }
   },
   "home": {
     "eyebrow": "Private members club",
@@ -121,11 +125,24 @@
     },
     "packages": {
       "title": "Your ticket to the club",
-      "lead": "Every pass includes a water filter and unlocks the offers of its tier."
+      "lead": "Every package includes the VITA by Alarco water filter and unlocks the offers of its tier. VIP packages also include the Alarco IP camera."
     },
     "partners": {
       "title": "Selected partners",
       "all": "All partners"
+    },
+    "filter": {
+      "alt": "VITA by Alarco water filter",
+      "cameraAlt": "Alarco IP camera 1080p",
+      "eyebrow": "VITA by Alarco",
+      "title": "It all starts with your filter",
+      "text": "The VITA by Alarco water filter is your ticket to the club. Pick a package, we install it at your home and the offers unlock. VIP packages also come with the Alarco IP camera.",
+      "points": {
+        "one": "Installed by our technician, at a time that suits you",
+        "two": "A reminder before every cartridge change",
+        "three": "Access to the offers from the day of installation"
+      },
+      "cta": "See the packages"
     }
   },
   "offers": {
@@ -831,7 +848,8 @@
         "order": "Display order",
         "highlight": "Mark as “Most popular”",
         "features": "Benefits",
-        "featuresHint": "One benefit per line. Lines in the two languages match each other."
+        "featuresHint": "One benefit per line. Lines in the two languages match each other.",
+        "camera": "Includes the Alarco IP camera"
       }
     },
     "suppliers": {

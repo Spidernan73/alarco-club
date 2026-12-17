@@ -12,6 +12,7 @@ import { OfferGrid } from "@/components/offers/offer-card";
 import { SupplierLogo } from "@/components/offers/offer-visual";
 import { ValueCounter } from "@/components/offers/value-counter";
 import { PackageCard } from "@/components/packages/package-card";
+import { ProductImage } from "@/components/packages/product-art";
 import { buttonClass } from "@/components/ui/button";
 
 export function HomeScreen() {
@@ -60,9 +61,17 @@ export function HomeScreen() {
             </div>
           </div>
 
-          <div className="rounded-[2rem] border border-white/10 bg-white/5 p-8 backdrop-blur">
+          <div className="relative">
+            <div className="relative mx-auto flex h-72 items-end justify-center sm:h-96">
+              <div className="absolute inset-x-6 bottom-0 top-10 rounded-full bg-gradient-to-b from-white/15 to-transparent blur-2xl" aria-hidden />
+              <ProductImage product="filter" alt={t("filter.alt")} priority className="relative" sizes="(min-width: 640px) 280px, 200px" />
+              <p className="absolute top-2 right-0 rounded-full border border-white/15 bg-navy-900/70 px-3.5 py-1.5 text-xs font-bold tracking-wider text-white uppercase backdrop-blur sm:right-6">
+                VITA by Alarco
+              </p>
+            </div>
+          <div className="relative rounded-[2rem] border border-white/10 bg-navy-900/60 p-6 backdrop-blur sm:p-8">
             <p className="text-sm font-semibold text-white/70">{t("counter.over")}</p>
-            <p className="mt-1 text-6xl font-extrabold tracking-tight text-emerald-500 sm:text-7xl">
+            <p className="mt-1 text-5xl font-extrabold tracking-tight text-emerald-500 sm:text-6xl">
               <ValueCounter />
             </p>
             <p className="mt-2 text-lg font-semibold">{t("counter.label")}</p>
@@ -81,6 +90,7 @@ export function HomeScreen() {
               </div>
             </dl>
           </div>
+          </div>
         </Container>
       </section>
 
@@ -97,6 +107,33 @@ export function HomeScreen() {
               {tr(c.name, locale)}
             </Link>
           ))}
+        </div>
+      </Container>
+
+      {/* The filter: the product that opens the club */}
+      <Container className="mt-16">
+        <div className="grid items-center gap-8 overflow-hidden rounded-[2rem] border border-line bg-surface p-7 shadow-card sm:p-10 lg:grid-cols-[1fr_1.2fr]">
+          <div className="relative flex h-72 items-end justify-center gap-6 rounded-3xl bg-gradient-to-b from-navy-50 to-paper px-6 pb-4 sm:h-80">
+            <ProductImage product="filter" alt={t("filter.alt")} className="h-64 shrink-0 sm:h-72" sizes="240px" />
+            <ProductImage product="camera" alt={t("filter.cameraAlt")} className="h-36 shrink-0 sm:h-40" sizes="160px" />
+          </div>
+          <div>
+            <p className="text-xs font-bold tracking-[0.2em] text-emerald-700 uppercase">{t("filter.eyebrow")}</p>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">{t("filter.title")}</h2>
+            <p className="mt-3 leading-relaxed text-muted">{t("filter.text")}</p>
+            <ul className="mt-5 space-y-2.5 text-sm text-ink">
+              {(["one", "two", "three"] as const).map((key) => (
+                <li key={key} className="flex items-start gap-2.5">
+                  <ShieldCheck className="mt-0.5 size-4 shrink-0 text-emerald-600" />
+                  {t(`filter.points.${key}`)}
+                </li>
+              ))}
+            </ul>
+            <Link href="/join" className={buttonClass("primary", "lg", "mt-7")}>
+              {t("filter.cta")}
+              <ArrowRight className="size-5" />
+            </Link>
+          </div>
         </div>
       </Container>
 

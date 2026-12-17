@@ -92,6 +92,9 @@ export interface Offer {
   createdAt: string;
 }
 
+/** Physical products a package can include. */
+export type PackageProduct = "filter" | "camera";
+
 export interface FilterPackage {
   id: string;
   slug: string;
@@ -100,6 +103,7 @@ export interface FilterPackage {
   filterModel: I18nText;
   features: I18nText[];
   welcomeGift?: I18nText;
+  products: PackageProduct[]; // what arrives at the member's home
   cartridgeMonths: number;
   productPriceCents: number;
   installationFeeCents: number;

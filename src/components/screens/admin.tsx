@@ -465,6 +465,7 @@ function blankPackage(sortOrder: number): FilterPackage {
     tagline: { el: "", en: "" },
     filterModel: { el: "", en: "" },
     features: [],
+    products: ["filter"],
     cartridgeMonths: 6,
     productPriceCents: 0,
     installationFeeCents: 0,
@@ -547,6 +548,11 @@ export function PackageEditorScreen({ id }: { id: string }) {
         <div className="flex flex-wrap gap-6">
           <Toggle checked={pkg.isActive} onChange={(v) => set("isActive", v)} label={t("packages.active")} />
           <Toggle checked={pkg.isHighlighted} onChange={(v) => set("isHighlighted", v)} label={t("packages.fields.highlight")} />
+          <Toggle
+            checked={(pkg.products ?? []).includes("camera")}
+            onChange={(v) => set("products", v ? ["filter", "camera"] : ["filter"])}
+            label={t("packages.fields.camera")}
+          />
         </div>
       </Card>
 

@@ -28,7 +28,7 @@ out.push("");
 
 for (const p of packages)
   out.push(
-    `insert into public.packages (id, slug, name, tagline, filter_model, features, welcome_gift, cartridge_months, product_price_cents, installation_fee_cents, unlocks_tier, access_days, is_active, is_highlighted, sort_order) values (${q(id(p.id))}, ${q(p.slug)}, ${j(p.name)}, ${j(p.tagline)}, ${j(p.filterModel)}, ${j(p.features)}, ${j(p.welcomeGift)}, ${p.cartridgeMonths}, ${p.productPriceCents}, ${p.installationFeeCents}, ${q(p.unlocksTier)}, ${p.accessDays}, ${p.isActive}, ${p.isHighlighted}, ${p.sortOrder}) on conflict (id) do nothing;`,
+    `insert into public.packages (id, slug, name, tagline, filter_model, features, welcome_gift, products, cartridge_months, product_price_cents, installation_fee_cents, unlocks_tier, access_days, is_active, is_highlighted, sort_order) values (${q(id(p.id))}, ${q(p.slug)}, ${j(p.name)}, ${j(p.tagline)}, ${j(p.filterModel)}, ${j(p.features)}, ${j(p.welcomeGift)}, ${q(`{${p.products.join(",")}}`)}, ${p.cartridgeMonths}, ${p.productPriceCents}, ${p.installationFeeCents}, ${q(p.unlocksTier)}, ${p.accessDays}, ${p.isActive}, ${p.isHighlighted}, ${p.sortOrder}) on conflict (id) do nothing;`,
   );
 out.push("");
 
