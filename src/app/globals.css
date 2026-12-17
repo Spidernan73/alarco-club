@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Private members club palette: off-white paper, deep water blue, emerald */
+  --color-paper: #f8f7f3;
+  --color-surface: #ffffff;
+  --color-ink: #0c2233;
+  --color-muted: #5d6b78;
+  --color-line: #e6e3da;
+  --color-navy-50: #eef4f8;
+  --color-navy-100: #d6e4ee;
+  --color-navy-600: #14507a;
+  --color-navy-700: #0d3d60;
+  --color-navy-800: #0a2e49;
+  --color-navy-900: #071f33;
+  --color-emerald-50: #e9f7f1;
+  --color-emerald-100: #cdeee0;
+  --color-emerald-500: #12a37a;
+  --color-emerald-600: #0c8a66;
+  --color-emerald-700: #0a6f53;
+  --color-gold-100: #f6ecd2;
+  --color-gold-600: #a67c1a;
+
+  --shadow-card: 0 1px 2px rgb(12 34 51 / 0.04), 0 8px 24px -12px rgb(12 34 51 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(12 34 51 / 0.05), 0 18px 40px -16px rgb(12 34 51 / 0.22);
+
+  --animate-reveal: reveal 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-rise: rise 0.3s ease-out both;
+
+  @keyframes reveal {
+    from { filter: blur(8px); opacity: 0.3; letter-spacing: 0.3em; }
+    to { filter: blur(0); opacity: 1; letter-spacing: 0.12em; }
+  }
+  @keyframes pop {
+    from { transform: scale(0.6) rotate(-12deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  @keyframes rise {
+    from { transform: translateY(12px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--color-emerald-100);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

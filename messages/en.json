@@ -1,0 +1,857 @@
+{
+  "meta": {
+    "title": "ALARCO CLUB · Exclusive member offers",
+    "description": "A private club of offers, coupons and gift vouchers. Unlock access with your water filter."
+  },
+  "nav": {
+    "home": "Home",
+    "offers": "Offers",
+    "suppliers": "Partners",
+    "packages": "Passes",
+    "howItWorks": "How it works",
+    "wallet": "Wallet",
+    "favorites": "Saved",
+    "account": "Account",
+    "login": "Sign in",
+    "join": "Join the club",
+    "supplierPortal": "Partner portal",
+    "admin": "Admin",
+    "profile": "Profile"
+  },
+  "footer": {
+    "about": "A private club with exclusive offers from selected Greek businesses. Your water filter is your way in.",
+    "club": "The club",
+    "company": "Company",
+    "faq": "FAQ",
+    "forBusiness": "For businesses",
+    "contact": "Contact",
+    "terms": "Terms of use",
+    "privacy": "Privacy",
+    "cookies": "Cookies",
+    "rights": "All rights reserved."
+  },
+  "roleSwitcher": {
+    "label": "Role",
+    "title": "Try a role (demo)",
+    "close": "Close",
+    "reset": "Reset demo data",
+    "roles": {
+      "guest": {
+        "name": "Guest",
+        "hint": "Locked offers"
+      },
+      "starter": {
+        "name": "Starter member",
+        "hint": "Core offers"
+      },
+      "vip": {
+        "name": "VIP member",
+        "hint": "The full marketplace"
+      },
+      "supplier": {
+        "name": "Supplier",
+        "hint": "Aroma Roasters"
+      },
+      "admin": {
+        "name": "Admin",
+        "hint": "Full control"
+      }
+    }
+  },
+  "offer": {
+    "types": {
+      "product": "Product",
+      "store_coupon": "Coupon",
+      "voucher": "Gift voucher"
+    },
+    "freeShipping": "Free shipping",
+    "addFavorite": "Save offer",
+    "removeFavorite": "Remove from saved",
+    "lockedPrice": "The member price is locked",
+    "saveUpTo": "Save up to {amount}",
+    "vipOnly": "VIP only",
+    "locked": "Locked",
+    "view": "View"
+  },
+  "packages": {
+    "popular": "Most popular",
+    "tier": {
+      "starter": "Starter tier",
+      "vip": "VIP tier"
+    },
+    "free": "€0",
+    "installation": "installation",
+    "accessDays": "{days} days of access",
+    "choose": "Choose this pass"
+  },
+  "home": {
+    "eyebrow": "Private members club",
+    "title": "Clean water at home. Exclusive offers on your phone.",
+    "lead": "Your water filter gives you access to a closed marketplace of discounts, coupons and gift vouchers from selected Greek businesses.",
+    "cta": "Get your filter",
+    "ctaMember": "See your offers",
+    "browse": "Browse the offers",
+    "counter": {
+      "over": "More than",
+      "label": "in live discounts and gift vouchers",
+      "offers": "Offers",
+      "partners": "Partners",
+      "categories": "Categories"
+    },
+    "featured": {
+      "title": "Featured offers",
+      "lead": "What stands out in the club this week.",
+      "all": "All offers"
+    },
+    "steps": {
+      "title": "Three steps to your first discount",
+      "one": {
+        "title": "Choose your filter",
+        "text": "Start free with the Starter Pass or unlock everything with the VIP Pass. A technician installs it at your place."
+      },
+      "two": {
+        "title": "The club opens",
+        "text": "Once it is installed, your account is activated automatically and locked offers open up."
+      },
+      "three": {
+        "title": "Activate and shop",
+        "text": "One tap gives you your code and takes you to the partner's e-shop. We keep track of how much you saved."
+      }
+    },
+    "packages": {
+      "title": "Your ticket to the club",
+      "lead": "Every pass includes a water filter and unlocks the offers of its tier."
+    },
+    "partners": {
+      "title": "Selected partners",
+      "all": "All partners"
+    }
+  },
+  "offers": {
+    "eyebrow": "Marketplace",
+    "title": "All offers",
+    "lead": "Products at member prices, store coupons and gift vouchers from the club's partners.",
+    "search": "Search an offer or partner",
+    "count": "{count, plural, =0 {No offers} one {# offer} other {# offers}}",
+    "teaser": {
+      "before": "More than",
+      "after": "in live discounts are waiting to be unlocked.",
+      "cta": "Unlock them"
+    },
+    "filters": {
+      "type": "Offer type",
+      "tier": "Access level",
+      "sort": "Sort",
+      "allTypes": "All types",
+      "allTiers": "Starter and VIP",
+      "starter": "For Starter and VIP",
+      "vip": "VIP only",
+      "allCategories": "All categories"
+    },
+    "sort": {
+      "featured": "Recommended",
+      "savings": "Biggest saving",
+      "ending": "Ending soon",
+      "newest": "Newest"
+    },
+    "empty": {
+      "title": "No offers found",
+      "text": "Try another category or fewer filters."
+    }
+  },
+  "claim": {
+    "codeLabel": "Your code",
+    "locked": "Locked",
+    "activate": "Activate offer",
+    "hint": "The code is copied automatically and the partner's e-shop opens.",
+    "copied": "Code copied",
+    "copy": "Copy code",
+    "close": "Close",
+    "previewOnly": "Preview: only members can activate offers.",
+    "activatedNow": "Offer activated",
+    "alreadyActive": "You have already activated this",
+    "noCode": "No code needed. The member price applies through the link.",
+    "goToShop": "Go to the e-shop",
+    "saved": "Estimated saving {amount}",
+    "inWallet": "See it in your Wallet",
+    "errors": {
+      "locked": "This offer is locked for your level.",
+      "limit": "You have reached the activation limit for this offer.",
+      "out_of_codes": "The codes have run out. The partner will add more soon.",
+      "unavailable": "This offer is no longer available."
+    },
+    "gate": {
+      "guestHint": "Unlock this offer by getting your filter.",
+      "upgradeHint": "This offer is exclusively for VIP members.",
+      "guestTitle": "Unlock this offer",
+      "guestText": "Save up to {amount} on this offer and get access to the whole club. You can start free with the Starter Pass.",
+      "guestCta": "Get your filter",
+      "login": "I'm already a member, sign in",
+      "upgradeTitle": "Upgrade to VIP",
+      "upgradeText": "The VIP Pass unlocks 100% of the marketplace, the large gift vouchers and VIP prices for 180 days.",
+      "upgradeCta": "Upgrade now"
+    }
+  },
+  "offerDetail": {
+    "back": "All offers",
+    "notPublished": "Not published",
+    "originalPrice": "Original price",
+    "memberPrice": "Member price",
+    "upTo": "up to -{percent}%",
+    "minOrder": "Minimum order",
+    "validUntil": "Valid until",
+    "daysLeft": "{days, plural, one {# day left} other {# days left}}",
+    "perMember": "Limit per member",
+    "perMemberValue": "{count, plural, one {# activation} other {# activations}}",
+    "codeType": "Code type",
+    "codeUnique": "Unique, single use",
+    "codeShared": "Campaign code",
+    "codeNone": "No code",
+    "about": "About this offer",
+    "terms": "Terms",
+    "by": "From our partner",
+    "allFromSupplier": "See all their offers",
+    "related": "You may also like"
+  },
+  "states": {
+    "notFound": {
+      "title": "We couldn't find that",
+      "text": "The page you are looking for does not exist or has been removed.",
+      "back": "Go back"
+    },
+    "forbidden": {
+      "title": "You don't have access here",
+      "text": "This area is for a different role. In the demo you can switch role with one tap.",
+      "switchTo": "Continue as {role}"
+    }
+  },
+  "go": {
+    "missing": "Activation not found. Open the offer from your Wallet.",
+    "title": "Taking you to {supplier}",
+    "yourCode": "Your code",
+    "demoTitle": "Demo mode",
+    "demoText": "In production the redirect happens automatically. The demo partners are fictional, so here is the link that would open:",
+    "continue": "Continue to the e-shop"
+  },
+  "suppliers": {
+    "eyebrow": "Partners",
+    "title": "The businesses of the club",
+    "lead": "Selected Greek e-shops offering exclusive perks to members.",
+    "offersCount": "{count, plural, =0 {No live offers} one {# live offer} other {# live offers}}",
+    "back": "All partners",
+    "offersTitle": "Offers ({count})"
+  },
+  "join": {
+    "eyebrow": "Join the club",
+    "title": "Choose the filter that suits you",
+    "lead": "Your water filter is your ticket. Each pass unlocks its own level of offers.",
+    "trust": {
+      "one": "Installed by a certified technician",
+      "two": "Pay on site, only if you choose a paid pass",
+      "three": "Upgrade to VIP whenever you like"
+    },
+    "slots": {
+      "morning": {
+        "name": "Morning",
+        "hours": "09:00 – 12:00"
+      },
+      "midday": {
+        "name": "Midday",
+        "hours": "12:00 – 15:00"
+      },
+      "afternoon": {
+        "name": "Afternoon",
+        "hours": "15:00 – 18:00"
+      },
+      "evening": {
+        "name": "Evening",
+        "hours": "18:00 – 21:00"
+      }
+    },
+    "form": {
+      "back": "All passes",
+      "title": {
+        "new": "Installation request",
+        "upgrade": "Upgrade to VIP",
+        "renewal": "Cartridge renewal"
+      },
+      "lead": "Three details are enough. We will call you to book the technician's visit.",
+      "details": "Your details",
+      "fullName": "Full name",
+      "fullNamePlaceholder": "e.g. Maria Papadopoulou",
+      "phone": "Mobile phone",
+      "phoneHint": "We only use it for the appointment and your sign-in.",
+      "city": "City",
+      "cityPlaceholder": "e.g. Athens",
+      "region": "Area",
+      "regionPlaceholder": "e.g. Chalandri",
+      "addressNote": "You will give the exact address by phone once the appointment is set.",
+      "appointment": "When suits you?",
+      "date": "Preferred day",
+      "dateHint": "Optional. The final day is confirmed by phone.",
+      "slot": "Preferred time",
+      "account": "Your account",
+      "accountLead": "No password. Choose how you want to sign in.",
+      "channel": {
+        "sms": "Code by SMS to my phone",
+        "email": "Code by email"
+      },
+      "terms": "I accept the terms of use and the privacy policy of ALARCO CLUB.",
+      "submit": "Send request"
+    },
+    "summary": {
+      "title": "Your pass",
+      "filter": "Filter and cartridge",
+      "installation": "Installation by technician",
+      "total": "Total",
+      "freeNote": "You pay nothing. The filter and the installation are free.",
+      "payNote": "Payment is made on site to the technician, by cash or card."
+    },
+    "success": {
+      "title": "We received your request",
+      "lead": "Thank you {name}! Your request for the {pkg} has been recorded.",
+      "steps": {
+        "one": "We will call you within 1 working day to book the appointment.",
+        "two": "The technician installs the filter at your place.",
+        "three": "Your account is activated automatically and the offers unlock."
+      },
+      "demo": "Demo: switch role to Admin to see your request in the list and press “Installed”.",
+      "browse": "Browse the offers",
+      "home": "Home"
+    }
+  },
+  "howItWorks": {
+    "eyebrow": "How it works",
+    "title": "A club that starts at your tap",
+    "lead": "We don't sell products or ship anything. We connect you with selected e-shops, at prices you won't find elsewhere.",
+    "steps": {
+      "one": {
+        "title": "Choose a filter pass",
+        "text": "Starter Pass with a free filter or VIP Pass with a 6-month cartridge. Fill in a short request."
+      },
+      "two": {
+        "title": "We install it",
+        "text": "A technician installs the filter at your place. Once installed, your account is activated."
+      },
+      "three": {
+        "title": "Activate offers",
+        "text": "Tap “Activate offer”, the code is copied and the partner's e-shop opens."
+      },
+      "four": {
+        "title": "See what you saved",
+        "text": "All your codes stay in the Wallet and the tracker shows how many euros you have saved."
+      }
+    },
+    "cta": {
+      "text": "Ready to unlock the club? You can start from €0.",
+      "button": "See the passes"
+    }
+  },
+  "faq": {
+    "eyebrow": "Help",
+    "title": "Frequently asked questions",
+    "q1": {
+      "q": "Do I have to pay to become a member?",
+      "a": "No. The Starter Pass includes a free water filter with a one-month cartridge and gives you access to the core offers."
+    },
+    "q2": {
+      "q": "What more does the VIP Pass offer?",
+      "a": "A filter with a 6-month cartridge, installation by a technician and access to 100% of the marketplace, including the large gift vouchers and VIP prices."
+    },
+    "q3": {
+      "q": "Where do I buy the products?",
+      "a": "In each partner's e-shop. The club gives you the code and takes you there. Payment and shipping are handled by the partner."
+    },
+    "q4": {
+      "q": "How do I pay for the VIP Pass?",
+      "a": "On site to the technician on installation day, by cash or card."
+    },
+    "q5": {
+      "q": "Can I upgrade from Starter to VIP?",
+      "a": "Yes, at any time from your account. VIP access starts at installation, with the full 180 days."
+    },
+    "q6": {
+      "q": "What happens when it is time to change the cartridge?",
+      "a": "We notify you 30 days earlier. One tap sends a renewal request and we book a new appointment."
+    },
+    "q7": {
+      "q": "How many times can I use an offer?",
+      "a": "Each offer has its own limit per member, shown on its page. Gift vouchers come with a unique single-use code."
+    }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "We are here for you",
+    "lead": "About your filter, your appointment or any offer.",
+    "name": "Full name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send",
+    "sent": "Message sent (demo)",
+    "hours": "Monday to Friday, 09:00 – 18:00"
+  },
+  "legal": {
+    "eyebrow": "Legal",
+    "placeholder": "Placeholder text. The final legal copy will be added before public launch.",
+    "terms": {
+      "title": "Terms of use",
+      "p1": "ALARCO CLUB is a closed perks club. Access to offers requires an active water filter pass.",
+      "p2": "Purchases are completed in the partners' e-shops, who are responsible for the sale, shipping and customer service."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "p1": "We only collect the details needed to install your filter and run your account.",
+      "p2": "Partners only see aggregate statistics. They never receive your name, phone or email."
+    },
+    "cookies": {
+      "title": "Cookie policy",
+      "p1": "We use strictly necessary cookies for sign-in and language.",
+      "p2": "Traffic statistics are anonymous and are enabled only with your consent."
+    }
+  },
+  "forBusiness": {
+    "eyebrow": "For businesses",
+    "title": "Put your e-shop in front of members who buy",
+    "lead": "No commission on sales and no integration. You publish the offer, we send you customers.",
+    "cta": "Register as a partner",
+    "points": {
+      "one": {
+        "title": "An audience ready to buy",
+        "text": "Members come to the club to find offers and arrive at your e-shop with the code in hand."
+      },
+      "two": {
+        "title": "Three offer types",
+        "text": "A product at a member price, a store-wide coupon or gift vouchers with unique codes."
+      },
+      "three": {
+        "title": "Clear statistics",
+        "text": "Views, code activations and visits to your e-shop for every offer."
+      },
+      "four": {
+        "title": "You stay in control",
+        "text": "Sales, payments and shipping happen in your own store, on your own terms."
+      }
+    }
+  },
+  "auth": {
+    "demo": "Demo: no real code is sent. Any 6 digits sign you in as a Starter member.",
+    "login": {
+      "title": "Welcome back",
+      "lead": "Sign in without a password. We will send you a six-digit code.",
+      "sms": "By SMS",
+      "email": "By email",
+      "phone": "Mobile phone",
+      "submit": "Send me a code",
+      "noAccount": "Not a member yet?",
+      "join": "Get your filter"
+    },
+    "verify": {
+      "title": "Enter the code",
+      "lead": {
+        "sms": "We sent you a six-digit code by SMS.",
+        "email": "We sent a six-digit code to your email."
+      },
+      "code": "Six-digit code",
+      "submit": "Sign in"
+    }
+  },
+  "applicationStatus": {
+    "new": "New request",
+    "scheduled": "Appointment scheduled",
+    "installed": "Installed · Active member",
+    "expired": "Expired",
+    "cancelled": "Cancelled"
+  },
+  "offerStatus": {
+    "draft": "Draft",
+    "pending_review": "In review",
+    "approved": "Live",
+    "rejected": "Rejected",
+    "paused": "Paused",
+    "archived": "Archived"
+  },
+  "supplierStatus": {
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "suspended": "Suspended"
+  },
+  "account": {
+    "nav": {
+      "title": "My account",
+      "overview": "Overview",
+      "wallet": "Wallet",
+      "favorites": "Saved",
+      "membership": "Membership & filter",
+      "settings": "Settings"
+    },
+    "membership": {
+      "title": "Membership and filter",
+      "active": "Active pass",
+      "tierVip": "VIP tier",
+      "tierStarter": "Starter tier",
+      "nextChange": "Next cartridge change",
+      "daysLeft": "{days, plural, =0 {Time to change your cartridge} one {In # day} other {In # days}}",
+      "upgrade": "Upgrade to VIP",
+      "renew": "Renew cartridge",
+      "filter": "Your filter",
+      "model": "Model",
+      "installed": "Installed",
+      "cartridge": "Cartridge life",
+      "months": "{count, plural, one {# month} other {# months}}",
+      "reminder": "We will notify you 30 days before the cartridge change. Your access to the club is not interrupted.",
+      "requests": "My requests",
+      "noRequests": "You have no requests in progress.",
+      "kind": {
+        "new": "New installation",
+        "upgrade": "Upgrade",
+        "renewal": "Renewal"
+      }
+    },
+    "overview": {
+      "title": "Welcome to the club",
+      "savedTotal": "You have saved",
+      "savedFrom": "{count, plural, =0 {You have not activated an offer yet} one {from # offer} other {from # offers}}",
+      "findMore": "Find offers",
+      "vipTeaser": "{count, plural, one {# VIP offer is} other {# VIP offers are}} waiting to be unlocked.",
+      "activeCodes": "Active codes",
+      "seeAll": "See all"
+    },
+    "wallet": {
+      "title": "Offer wallet",
+      "lead": "All the coupons and gift vouchers you have activated.",
+      "total": "Total saved",
+      "all": "All",
+      "status": {
+        "active": "Active",
+        "redeemed": "Redeemed",
+        "expired": "Expired"
+      },
+      "claimedOn": "Activated {date}",
+      "redeemedOn": "redeemed {date}",
+      "expiredOn": "expired {date}",
+      "validUntil": "valid until {date}",
+      "copy": "Copy code",
+      "copied": "Code copied",
+      "shop": "To the e-shop",
+      "empty": "Your wallet is empty. Activate your first offer.",
+      "redeemNote": "The “Redeemed” status is updated by the partner after your purchase."
+    },
+    "favorites": {
+      "title": "Saved offers",
+      "lead": "Offers you kept for later.",
+      "empty": "Tap the heart on an offer to find it here."
+    },
+    "upgrade": {
+      "title": "Upgrade to VIP",
+      "lead": "Unlock 100% of the marketplace. VIP access starts when the new filter is installed, for the full duration.",
+      "alreadyVip": "You are already a VIP member. You can change pass whenever you like.",
+      "cta": "Upgrade with this"
+    },
+    "settings": {
+      "title": "Settings",
+      "profile": "My details",
+      "fullName": "Full name",
+      "phone": "Mobile phone",
+      "emailHint": "Optional. Only needed to sign in by email.",
+      "language": "Language",
+      "save": "Save",
+      "saved": "Changes saved",
+      "notifications": "Notifications",
+      "offersNews": "New offers in the club",
+      "reminders": "Cartridge change reminder"
+    }
+  },
+  "supplier": {
+    "nav": {
+      "title": "Partner portal",
+      "overview": "Overview",
+      "offers": "Offers",
+      "analytics": "Analytics",
+      "profile": "Company profile"
+    },
+    "overview": {
+      "approved": "Approved partner",
+      "lowStock": "Codes are running low",
+      "codesLeft": "{count, plural, =0 {No codes left} one {# code left} other {# codes left}} · Add more",
+      "recent": "My offers",
+      "all": "See all"
+    },
+    "stats": {
+      "views": "Views",
+      "claims": "Activations",
+      "clicks": "Outbound clicks",
+      "live": "Live offers",
+      "claimRate": "{rate} of views",
+      "clickRate": "{rate} went to the e-shop",
+      "ofTotal": "of {total} in total"
+    },
+    "offers": {
+      "title": "Offers",
+      "lead": "Create, edit and track your offers.",
+      "new": "New offer",
+      "vipOnly": "VIP only",
+      "allTiers": "Starter & VIP",
+      "rejected": "Rejection reason: {reason}",
+      "edit": "Edit",
+      "codes": "Codes ({count})",
+      "pause": "Pause",
+      "resume": "Resume",
+      "submit": "Submit for approval",
+      "submitted": "Offer sent for approval",
+      "preview": "View"
+    },
+    "editor": {
+      "newTitle": "New offer",
+      "editTitle": "Edit offer",
+      "lead": "Greek is required. English is shown where available.",
+      "type": "Offer type",
+      "typeHint": {
+        "product": "A specific product at a member price",
+        "store_coupon": "A discount across the e-shop",
+        "voucher": "Unique codes with a face value"
+      },
+      "content": "Content",
+      "title": "Title",
+      "summary": "Short description",
+      "description": "Full description",
+      "terms": "Terms of use",
+      "category": "Category",
+      "photos": "Photos",
+      "photosHint": "Uploads are enabled in Step 3.",
+      "value": "Offer value",
+      "originalPrice": "Original price (€)",
+      "memberPrice": "Member price (€)",
+      "discountCalc": "{percent}% discount",
+      "discountKind": "Discount kind",
+      "kinds": {
+        "percent": "Percentage %",
+        "fixed_amount": "Fixed amount €",
+        "free_shipping": "Free shipping"
+      },
+      "percentValue": "Percentage (%)",
+      "amountValue": "Amount (€)",
+      "minOrder": "Minimum order (€)",
+      "voucherValue": "Face value (€)",
+      "redirect": "Code and redirect",
+      "url": "E-shop link",
+      "urlHint": "A product page or cart link. UTM parameters are added automatically.",
+      "codeMode": "Code type",
+      "modes": {
+        "shared": "Shared campaign code",
+        "unique_pool": "Unique single-use codes",
+        "none": "No code"
+      },
+      "sharedCode": "Discount code",
+      "poolHint": "{count, plural, =0 {No codes yet. Add them after saving.} one {# code available} other {# codes available}}",
+      "autoApply": "Auto-apply the code through a URL parameter",
+      "audience": "Audience and limits",
+      "tier": "Available to",
+      "limit": "Limit per member",
+      "endsAt": "End date",
+      "save": "Save changes",
+      "saveDraft": "Save as draft",
+      "saved": "Offer saved",
+      "needTitle": "Add a title in Greek"
+    },
+    "codes": {
+      "title": "Offer codes",
+      "available": "Available",
+      "assigned": "Given out",
+      "import": "Bulk import",
+      "importLead": "Paste one code per line or upload a CSV file. Duplicates are ignored.",
+      "importCta": "{count, plural, =0 {Import} one {Import # code} other {Import # codes}}",
+      "upload": "Upload CSV",
+      "imported": "{count, plural, one {# code added} other {# codes added}}",
+      "result": "New: {inserted} · Duplicates ignored: {duplicates}",
+      "redemptions": "Redemptions",
+      "redemptionsLead": "Mark which codes were used in an order. The member will see it in their Wallet.",
+      "assignedOn": "Given {date}",
+      "redeemed": "Redeemed",
+      "markRedeemed": "Mark as redeemed",
+      "noAssigned": "No code has been given to a member in the demo yet."
+    },
+    "analytics": {
+      "title": "Analytics",
+      "lead": "Views, code activations and visits to your e-shop per offer."
+    },
+    "profile": {
+      "title": "Company profile",
+      "logo": "Logo",
+      "name": "Business name",
+      "description": "Description",
+      "eshop": "E-shop URL",
+      "category": "Category",
+      "email": "Contact email",
+      "couponParam": "Coupon URL parameter",
+      "couponParamHint": "E.g. coupon, if your e-shop applies a code from the URL.",
+      "save": "Save",
+      "saved": "Profile saved"
+    },
+    "register": {
+      "title": "Partner registration",
+      "lead": "Fill in your business details. Our team approves requests within 2 working days.",
+      "submit": "Submit request"
+    },
+    "pending": {
+      "title": "Your request is under review",
+      "lead": "We received the request for {name}. You will get an email once the review is complete.",
+      "status": {
+        "pending": "Awaiting approval",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "suspended": "Suspended"
+      },
+      "demo": "Demo: switch role to Admin and open Suppliers to approve the request.",
+      "home": "Home"
+    }
+  },
+  "admin": {
+    "nav": {
+      "title": "Admin",
+      "dashboard": "Dashboard",
+      "applications": "Filter requests",
+      "members": "Members",
+      "packages": "Passes",
+      "suppliers": "Suppliers",
+      "offers": "Offers",
+      "categories": "Categories",
+      "settings": "Settings"
+    },
+    "all": "All",
+    "featured": "Featured",
+    "approve": "Approve",
+    "reject": "Reject",
+    "feature": "Feature on home",
+    "unfeature": "Remove feature",
+    "view": "View",
+    "emptyList": "Nothing here.",
+    "close": "Close",
+    "dashboard": {
+      "title": "Dashboard",
+      "lead": "The club at a glance.",
+      "installs": "Installations",
+      "conversion": "Visitor → request",
+      "conversionHint": "{applications} requests from {visitors} visitors",
+      "open": "Open requests",
+      "claims": "Code activations",
+      "split": "Installations: Starter and VIP",
+      "topOffers": "Most popular offers",
+      "topSuppliers": "Top suppliers"
+    },
+    "applications": {
+      "title": "Filter requests",
+      "lead": "Pressing “Installed” activates the member's account automatically for the duration of the pass.",
+      "schedule": "Book appointment",
+      "markInstalled": "Installed",
+      "cancel": "Cancel",
+      "scheduledToast": "Appointment scheduled",
+      "installedToast": "Member activated",
+      "cancelledToast": "Request cancelled",
+      "yours": "Your request",
+      "kind": {
+        "new": "New",
+        "upgrade": "Upgrade",
+        "renewal": "Renewal"
+      },
+      "appointment": "Appointment: {date}",
+      "installedOn": "Installed: {date}",
+      "prefers": "Prefers: {date} · {slot}",
+      "received": "Received {date}",
+      "empty": "No requests",
+      "closed": "{count, plural, one {# cancelled or expired request is} other {# cancelled or expired requests are}} not shown.",
+      "fields": {
+        "phone": "Phone",
+        "area": "City / Area",
+        "package": "Pass",
+        "amount": "Amount to collect",
+        "preferred": "Preferred appointment",
+        "scheduled": "Appointment",
+        "installed": "Installation",
+        "payment": "Payment",
+        "created": "Request date"
+      },
+      "payment": {
+        "free": "Free",
+        "cash_on_site": "Cash to technician",
+        "card_on_site": "Card to technician"
+      },
+      "activated": "Active member: {tier} access, next cartridge change in {days} days."
+    },
+    "members": {
+      "title": "Members",
+      "lead": "Active members with an installed filter.",
+      "name": "Member",
+      "tier": "Pass",
+      "area": "City",
+      "since": "Member since",
+      "nextChange": "Cartridge change"
+    },
+    "packages": {
+      "title": "Entry passes",
+      "lead": "The Bundle Builder: set prices, duration and the tier each pass unlocks.",
+      "new": "New pass",
+      "active": "Active",
+      "inactive": "Inactive",
+      "edit": "Edit",
+      "save": "Save pass",
+      "saved": "Pass saved",
+      "editTitle": "Edit pass",
+      "newTitle": "New pass",
+      "editorLead": "Changes appear immediately on the pass comparison page.",
+      "fields": {
+        "name": "Title",
+        "tagline": "Tagline",
+        "filterModel": "Filter and cartridge type",
+        "gift": "Welcome gift (optional)",
+        "price": "Product price (€)",
+        "installation": "Technician cost (€)",
+        "cartridge": "Cartridge life (months)",
+        "tier": "Tier it unlocks",
+        "days": "Access duration (days)",
+        "order": "Display order",
+        "highlight": "Mark as “Most popular”",
+        "features": "Benefits",
+        "featuresHint": "One benefit per line. Lines in the two languages match each other."
+      }
+    },
+    "suppliers": {
+      "title": "Suppliers",
+      "lead": "Approve new partners and feature them on the home page.",
+      "offers": "{count, plural, =0 {no offers} one {# offer} other {# offers}}",
+      "approvedToast": "Supplier approved",
+      "suspend": "Suspend"
+    },
+    "offers": {
+      "title": "Offer moderation",
+      "lead": "Approve, reject and feature offers on the home page.",
+      "saving": "saving {amount}",
+      "claims": "{count, plural, =0 {no activations} one {# activation} other {# activations}}",
+      "missingEn": "English translation missing. It will be shown in Greek.",
+      "approvedToast": "Offer approved",
+      "featureHome": "Feature on home",
+      "rejectTitle": "Reject offer",
+      "rejectReason": "Rejection reason",
+      "rejectHint": "The supplier will see the message and can submit again."
+    },
+    "categories": {
+      "title": "Categories",
+      "lead": "The marketplace categories in both languages.",
+      "offers": "{count, plural, =0 {no offers} one {# offer} other {# offers}}"
+    },
+    "settings": {
+      "title": "Platform settings",
+      "lead": "General settings of the club.",
+      "platformName": "Platform name",
+      "contactEmail": "Contact email",
+      "reminderDays": "Cartridge reminder (days before)",
+      "reminderHint": "The member is notified and sees the renewal button.",
+      "counterOverride": "Manual Value Counter (€)",
+      "counterHint": "Leave empty to calculate automatically from live offers.",
+      "enforceExpiry": "Lock access when the pass ends",
+      "enforceHint": "Off: members keep their access after the cartridge change date.",
+      "save": "Save",
+      "saved": "Settings saved"
+    }
+  }
+}
